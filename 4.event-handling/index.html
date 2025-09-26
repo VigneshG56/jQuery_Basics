@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Handling</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+</head>
+<body> 
+
+    <!-- Click event -->
+    <button id="mybtn">Click me</button> 
+
+    <button id="mybtn2">dbl Click me</button> <br> <br><br>
+
+    <!-- hover event  -->
+     <div id="hoverdiv" style="width: 250px; height: 250px; border: 2px solid black; background-color: gray; cursor: pointer;"></div> <br><br>
+
+     <!-- Focus && blur event --> 
+
+     <input type="text" id="inputfield" placeholder="focus on me">
+
+   <script> 
+
+   // Click event  && double click
+    $("#mybtn").click(function(){
+        alert("Hey en da enna click panna");
+    }) 
+
+    $("#mybtn2").dblclick(function(){
+        alert("Hey en da enna two time touch panna");
+    }) 
+
+    // hover event
+    $("#hoverdiv").hover(function(){
+        $(this).css("background-color","red");
+    }, function(){
+        $(this).css("background-color","gray");
+    })   
+
+    // focus event 
+    $("#inputfield").focus(function(){
+        $(this).css("border","3px solid blue");
+    }) 
+
+    // blur 
+    $("#inputfield").blur(function(){
+        $(this).css("border","3px solid red");
+    })
+    // for more events refer w3 schools 
+
+   </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selectors</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="divition" style="background-color: aqua; height: 100px; width: 100px; margin-bottom: 20px;" >Section</div> 
+    <div class="box" style="background-color: bisque; height: 100px; width: 100px;">Box Element</div>
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p> 
+    <h1>Please Hide me by cliking button</h1>
+    <button>Hide Heading</button> <br><br><br>
+
+    <form action="">
+    <input type="text" placeholder="Enter your name"> <br><br><br>
+    <input type="password" placeholder="Enter your Password"><br><br>
+    <input type="text" name="username"><br><br>
+    <input type="text" name="email">
+    </form>  
+    <a href="https://www.google.com/?zx=1758712457383&no_sw_cr=1">Google</a>
+    <a href="https://www.google.com/?zx=1758712457383&no_sw_cr=1">Google</a>
+    <a href="https://www.w3schools.com/jquery/default.asp">W3 Jquery</a>
+    <a href="https://www.w3schools.com/jquery/default.asp">W3 Jquery</a>  
+
+    <div class="container">
+        <p>Paragraph 1</p>
+        <p>Paragraph 2</p>
+    </div> 
+
+    <div class="parent">
+        <p>Hello nan tha div ku direct paiyan</p>
+        <div>
+            <p>Nan class=direct oda direct paiyan illa nan verum div oda paiyan </p>
+        </div>
+    </div>
+
+
+    <script>
+        //ID selector
+        $("#divition").text("Hello All");
+
+        // class selector
+        $(".box").css("background-color","yellow");
+
+        // Element selector
+        $("p").css("color","red");  
+
+        $("button").click(function(){
+            $("h1").hide()
+        }) 
+
+        // Attribute selector
+        $('[placeholder]').css('border','3px solid blue');  
+
+        // value selector 
+
+        $('[name="username"]').val("Default value"); 
+
+        //partial value selector  onnu illa athuku mela ulla common patial words ah select panrathu , * symbol universal selector
+
+        $('a[href*="google"]').css('color','red'); 
+
+        // ipo ennoda sentance or for example inga link oda starting la same sh start panra letters ku thaniya select panlam athuku ^ sybmol use pananum 
+
+        $('a[href^="https://www.w3schools"]').css('color','brown'); 
+
+        // descendant selector - container parrent class athu ulla iruka p tag athoda descendant so adpi select panrathu desecndant selector
+
+        $('.container p').css('color','green'); 
+
+        // Child selector - direct child ah eduka use panrathu 
+
+        $('.parent > p').css('font-weight','bold');
+
+    </script>
+</body>
+</html>

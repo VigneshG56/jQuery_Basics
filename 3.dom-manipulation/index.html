@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM-Manipulation</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <style>
+        .highlight{
+            height: 200px;
+            width: 200px;
+            background-color: aqua;
+
+        } 
+        .hlight{
+            background-color: yellowgreen;
+        }
+    </style>
+</head>
+<body>
+    <div id="content" style="border: 3px solid black; height: 300px; width: 300px; font-weight: bold;">Old HTML</div> <br>
+    <button id="but1">Touch me to change the content in div</button> 
+    <button id="but2">Enna touch panna nan text ah chnage panuven </button> 
+
+    <img id="logo" src="logo.png" alt="Logo">  <br><br>
+
+
+    <input type="text" id="val-change" value="Im No-one"> 
+
+    <div id="parent">
+        <p>Text 1</p>
+    </div> 
+
+    <div id="toRemove">This will be removed by using remove()</div> 
+
+    <div id="box">Content 1</div>
+    <div class="highlight" id="box2">Content 2</div>
+    <div id="box3">Content 3</div> 
+    <button id="btn">Toggle</button>  <br><br>
+
+
+    <div id="paren">
+        <button id="mybtn">click</button>
+    </div> <br><br>
+
+    <h1>sibling highlighting</h1>
+    <div class="container" style="border: 2px solid black;">
+        <div class="item">Item 1</div>
+        <div class="item">Item 2</div>
+        <div class="item special">Item 3</div>
+        <div class="item">Item 4</div>
+    </div>
+  
+
+    <script> 
+
+        //html()  for adding a new tag in a content 
+        $('#but1').click(function(){
+            $("#content").html("<h1>Hello Vignesh</h1>");
+        })   
+
+        // text()  for adding a text alone
+        $("#but2").click(function(){
+            $("#content").text("Hey Ennoda text change aagiduchu by using text()");
+        }) 
+
+        // attribute attr()  oru attribute oda value ah change panna namba attr() use panlam 
+        $("#logo").attr("src","new-logo.png"); // inga value change aaagthu bcos namba src tha change pani irukom so inspect pani paatha we get to know athula src maari irukum 
+
+        $("#logo").attr("alt","New_Logo Changed"); // initial ah logo nu irukum then after this alt change aagidum
+
+        //val() - oru value ah change pananum nu nenacha we have to use val() 
+
+        $("#val-change").val("Im Vignesh"); 
+
+        //append()- oru value ah add pana use aagum  html()- supos div ulla vera element iruntha atha ellathaum delete pantu new ah update pannu but append()- existing element ah distrub panama new ah add panum 
+        // same we can use prepend()- to add element in front of existing element as well after() and before()
+        $("#parent").append("<p>Text 2</p>");
+
+        //remove()
+        $("#toRemove").remove();  
+
+        // addClass - to add a class
+        $("#box").addClass("highlight"); // inga amtha class oda name ah call pannanum 
+
+        //Remove class 
+        $("#box2").removeClass(); 
+
+        //toggleClass
+        $("#btn").click(function(){
+            $("#box3").toggleClass("highlight");
+        })
+         
+        // parent() - parent element ah acess panrathu
+        $("#mybtn").click(function(){
+           var values = $(this).parent();
+           values.toggleClass("highlight");
+        }) 
+
+        //siblings 
+        $(".item").click(function(){
+            var sib = $(this).siblings(); // oru variable la store panra
+            sib.toggleClass("hlight"); 
+
+            // ipo sepearte ah oru sibling element ku matum ethana chnage pananum ex: style maathanum apdina 
+
+            var spl = $(this).siblings(".special");
+            spl.css('background-color','red');
+        })
+
+        
+
+    </script>
+</body>
+</html>
